@@ -1,0 +1,7 @@
+{
+  "appId": "br.com.p2trecords.elite",
+  "appName": "ELITE",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#08080a"
+}
