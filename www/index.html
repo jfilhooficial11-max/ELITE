@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ELITE</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#d4af5a;--a:#ffb540;--t:#f2eee4;--m:#8f9096}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:300 13px Sora,system-ui,sans-serif;color:var(--t);min-height:100vh;background:
+radial-gradient(circle at 50% -10%,#2a2112 0,transparent 45%),
+repeating-linear-gradient(60deg,#ffffff05 0 1px,transparent 1px 28px),
+repeating-linear-gradient(-60deg,#ffffff05 0 1px,transparent 1px 28px),#08080a;background-attachment:fixed}
+main{max-width:480px;margin:auto;padding:14px 14px 150px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+header b{letter-spacing:6px;color:var(--g);font-weight:600}
+h2{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+.c{background:linear-gradient(145deg,#1b1b1f,#0f0f12);border:1px solid #d4af5a30;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 10px 22px #000a,inset 0 1px 0 #ffffff0d;animation:up .45s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.n{font-size:18px;font-weight:400;margin-top:4px}
+.big{font-size:27px;color:var(--a);text-shadow:0 0 14px #ffb54055}
+small,.m{color:var(--m);font-size:11px;line-height:1.6}
+button,input,select{font:inherit;color:var(--t);background:#17171b;border:1px solid #d4af5a44;border-radius:10px;padding:10px;width:100%}
+input,select{margin-bottom:8px}
+button{cursor:pointer;transition:.15s}button:active{transform:scale(.96);box-shadow:0 0 14px #ffb54066}
+.gold{background:linear-gradient(135deg,#f0d488,#a9822f);color:#111;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff0c}
+.mini{width:auto;padding:3px 9px;font-size:11px}
+.bar{height:6px;background:#000;border-radius:6px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a22,#ffd57a);animation:grow .8s both}
+@keyframes grow{from{width:0}}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0c0c0ef5;border-top:1px solid #d4af5a33;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--m);font-size:10px;padding:10px 0}
+nav button.on{color:var(--a);text-shadow:0 0 10px var(--a)}
+#plus{position:fixed;right:16px;bottom:72px;width:52px;height:52px;border-radius:50%;font-size:26px;padding:0;box-shadow:0 0 20px #ffb54066}
+.tag{display:inline-block;border:1px solid var(--a);color:var(--a);border-radius:20px;padding:3px 10px;font-size:10px;margin-bottom:10px}
+#capa{position:fixed;inset:0;z-index:9;background:radial-gradient(circle,#1c160b,#050506 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:fade 1s}
+#capa svg{width:190px;filter:drop-shadow(0 0 12px #ffb540aa)}
+#capa path{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.8s .5s forwards}
+#capa h1{letter-spacing:14px;color:var(--g);font-weight:600;animation:fade 1s 1.6s both}
+#capa p{animation:fade 1s 2.1s both}
+#capa button{width:190px;animation:fade 1s 2.5s both}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{from{opacity:0}}
+dialog{margin:auto;width:92%;max-width:420px;background:#121215;color:var(--t);border:1px solid #d4af5a66;border-radius:16px;padding:16px}
+dialog::backdrop{background:#000c}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.voice-card{border:1px solid #d4af5a66;background:#17130d;border-radius:16px;padding:14px;margin-bottom:12px}.voice-btn{background:linear-gradient(135deg,#f0d488,#a9822f);color:#111;font-weight:600}.invest-tabs{display:flex;gap:6px;overflow:auto;padding:5px 0}.invest-tabs button{min-width:max-content;width:auto}.asset{display:flex;justify-content:space-between;gap:8px;text-align:left;margin:5px 0}.asset strong,.asset small{display:block}.asset .price{text-align:right}.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field-label{display:block;color:var(--m);font-size:11px;margin:4px 0}.note{border-left:2px solid var(--g);padding:8px;background:#ffffff08}</style>
+</head>
+<body>
+<div id="capa">
+<svg viewBox="0 0 200 180" fill="none" stroke="#e8c46a"><path stroke-width="3" d="M100 12 188 164H12Z"/><path stroke-width="1" opacity=".6" d="M100 48 157 146H43Z"/></svg>
+<h1>ELITE</h1><p class="m">Seu dinheiro no topo.</p>
+<button class="gold" onclick="capa.remove()">Entrar</button>
+</div>
+<main><header><b>▵ ELITE</b><small>Esboço v0.2</small></header><div id="v"></div></main>
+<button id="plus" class="gold" aria-label="Lançar" onclick="abrir()">+</button>
+<nav id="nav"></nav>
+<dialog id="dlg">
+<h2 id="dt">Lançamento</h2>
+<form id="f">
+<select name="tipo"><option value="saida">Saída</option><option value="entrada">Entrada</option></select>
+<input name="desc" placeholder="Descrição" required>
+<input name="valor" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="Valor (R$)" required>
+<select name="cat"><option>Gastos fixos</option><option>Metas e sonhos</option><option>Investimentos</option><option>Reserva de emergência</option><option>Cuidados pessoais</option><option>Salário</option><option>Outros</option></select>
+<input name="data" type="date" required>
+<select name="pag"><option>Pix</option><option>Débito</option><option>Crédito</option><option>Dinheiro</option><option>Boleto</option></select>
+<button class="gold">Salvar</button>
+</form>
+<button onclick="dlg.close()" style="margin-top:8px">Cancelar</button>
+</dialog>
+<script>
+const $=s=>document.querySelector(s);
+const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const db={itens:[],metas:[],fixas:[],investimentos:[],div:[50,20,15,10,5],semanas:0,dias:0,reserva:0,aceitos:[]};
+try{Object.assign(db,JSON.parse(localStorage.getItem('elite')))}catch(e){};db.investimentos=db.investimentos||[];
+const nomes=['Gastos fixos','Metas e sonhos','Investimentos','Reserva de emergência','Cuidados pessoais'];
+const item=(tipo,desc,valor,cat,data)=>({tipo,desc,valor,cat,data,pag:'Pix'});
+const sample=[item('entrada','Salário',5000,'Salário','2026-11-05'),item('saida','Aluguel e contas',2300,'Gastos fixos','2026-11-07'),item('saida','Viagem dos sonhos',800,'Metas e sonhos','2026-11-10'),item('saida','Aporte',750,'Investimentos','2026-11-12'),item('saida','Reserva',500,'Reserva de emergência','2026-11-15'),item('saida','Academia',180,'Cuidados pessoais','2026-11-20')];
+let aba='Início',busca='',edit=null,verEx=false,sim=null,invCat='Ações',invAsset='PETR4',quotes={},quoteStamp='',quoteError='',voicePreview=[];
+
+const soma=(l,f)=>l.filter(f).reduce((s,x)=>s+x.valor,0);
+function resumo(l){
+ const ent=soma(l,x=>x.tipo=='entrada'),sai=soma(l,x=>x.tipo=='saida');
+ const inv=soma(l,x=>x.tipo=='saida'&&['Investimentos','Reserva de emergência'].includes(x.cat));
+ return{ent,sai,inv,saldo:ent-sai,desp:sai-inv,pat:ent-sai+inv};
+}
+const card=(t,h)=>`<div class="c">${t?`<h2>${t}</h2>`:''}${h}</div>`;
+const barra=(t,v,p)=>`<div class="row" style="border:0;padding:0"><span>${t}</span><small>${v}</small></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+const vazio='<small>Nada por aqui ainda. Toque em + para lançar.</small>';
+const linha=(x,ed)=>`<div class="row"><span>${esc(x.desc)}<br><small>${esc(x.cat)} · ${x.data.split('-').reverse().join('/')} · ${x.pag}</small></span><span style="text-align:right;color:${x.tipo=='entrada'?'var(--a)':'var(--t)'}">${x.tipo=='entrada'?'+':'−'} ${R(x.valor)}${ed?`<br><button class="mini" onclick="abrir(${db.itens.indexOf(x)})">editar</button> <button class="mini" onclick="apagar('itens',${db.itens.indexOf(x)})">apagar</button>`:''}</span></div>`;
+
+function painel(l){
+ const r=resumo(l),taxa=r.ent?r.inv/r.ent*100:0;
+ return card('Saldo disponível',`<div class="n big">${R(r.saldo)}</div>`)+
+ `<div class="g">${card('',`<small>Receitas</small><div class="n">${R(r.ent)}</div>`)}${card('',`<small>Despesas</small><div class="n">${R(r.desp)}</div>`)}${card('',`<small>Patrimônio</small><div class="n">${R(r.pat)}</div>`)}${card('',`<small>Investido + reserva</small><div class="n">${R(r.inv)}</div>`)}</div>`+
+ card('Saúde financeira',barra('Renda guardada',taxa.toFixed(0)+'%',taxa*4)+`<small>${!r.ent?'Lance uma receita para calcular.':r.saldo<0?'Atenção: saiu mais do que entrou.':taxa>=25?'Ótimo: a meta de 25% foi alcançada.':'Meta sugerida: guardar 25% da renda.'}</small>`)+
+ card('Próximas contas',db.fixas.length&&l===db.itens?db.fixas.map(x=>`<div class="row"><span>${esc(x.nome)}</span><span>dia ${x.dia} · ${R(x.valor)}</span></div>`).join(''):'<small>Cadastre suas contas em Planejar.</small>')+
+ card('Últimas movimentações',l.slice(-4).reverse().map(x=>linha(x)).join('')||vazio);
+}
+function pizza(l){
+ const c={};l.filter(x=>x.tipo=='saida').forEach(x=>c[x.cat]=(c[x.cat]||0)+x.valor);
+ const t=Object.values(c).reduce((a,b)=>a+b,0);if(!t)return vazio;
+ const cor=['#ffd57a','#c9972f','#8a6a22','#d9d4c7','#77787f','#4d3d18','#a86b12'];let a=0;
+ const p=Object.values(c).map((v,i)=>{const s=a;a+=v/t*100;return`${cor[i]} ${s}% ${a}%`});
+ return`<div style="width:150px;height:150px;border-radius:50%;margin:6px auto 12px;background:conic-gradient(${p})"></div>`+Object.entries(c).map(([k,v],i)=>`<div class="row"><span><span style="color:${cor[i]}">●</span> ${k}</span><small>${R(v)} · ${(v/t*100).toFixed(0)}%</small></div>`).join('');
+}
+const ativos={'Ações brasileiras (B3)':'Parte de uma empresa na bolsa. Preço oscila bastante.','Ações internacionais':'Empresas de fora. Há também o risco do câmbio.','FIIs':'Cotas de fundos ligados a imóveis. Rendimentos variam.','CDB':'Você empresta a um banco. Tem cobertura do FGC, com limites.','LCI':'Título ligado ao setor imobiliário, com cobertura do FGC, com limites.','LCA':'Título ligado ao agronegócio, com cobertura do FGC, com limites.','Tesouro Direto':'Você empresta ao governo federal.','ETFs':'Fundo negociado em bolsa que segue um índice.','Outros ativos':'Estude liquidez, risco e custos antes de investir.'};
+
+const telas={
+'Início':()=>painel(db.itens),
+'Exemplo':()=>`<span class="tag">EXEMPLO · dados fictícios · novembro/2026</span>`+painel(sample)+card('Para onde foi',pizza(sample)),
+'Gastos':()=>card('Extrato',`<input id="bus" placeholder="Buscar" value="${esc(busca)}" oninput="busca=this.value;lista()"><div id="lst"></div>`),
+'Investir':()=>investirTela(),
+ 'Gráficos':()=>{const l=verEx?sample:db.itens,r=resumo(l),mx=Math.max(r.ent,r.sai,1);return`<button onclick="verEx=!verEx;render()" style="margin-bottom:10px">${verEx?'Voltar aos meus dados':'Ver com o exemplo'}</button>`+(verEx?'<span class="tag">EXEMPLO · dados fictícios</span>':'')+card('Entradas x saídas (todo o período)',barra('Entradas',R(r.ent),r.ent/mx*100)+barra('Saídas',R(r.sai),r.sai/mx*100))+card('Saídas por categoria',pizza(l))},
+'Planejar':()=>{const r=resumo(db.itens),tot=db.div.reduce((a,b)=>a+b,0);return dicasIA()+reservaCard()+desafios()+card('Metas e sonhos',db.metas.map((m,i)=>barra(esc(m.nome)+' · '+m.prazo.split('-').reverse().join('/'),`${R(m.tem)} de ${R(m.alvo)} · falta ${R(Math.max(0,m.alvo-m.tem))}`,m.tem/m.alvo*100)+`<div class="g" style="margin-bottom:12px;grid-template-columns:1fr 1fr 1fr"><button class="mini" onclick="aportar(${i})">contribuir</button><button class="mini" onclick="editarMeta(${i})">editar</button><button class="mini" onclick="apagar('metas',${i})">excluir</button></div>`).join('')+`<input id="mn" placeholder="Nome da meta"><input id="mv" type="number" placeholder="Valor desejado"><input id="mp" type="date"><input id="ma" type="number" placeholder="Contribuição (use com o botão contribuir)"><button onclick="novaMeta()">Criar meta</button>`)+card('Divisão da renda',nomes.map((n,i)=>{const p=r.ent*db.div[i]/100,f=soma(db.itens,x=>x.tipo=='saida'&&x.cat==n);return`<div class="row" style="align-items:center"><span>${n}<br><small>plano ${R(p)} · real ${R(f)}</small></span><input style="width:66px;margin:0" type="number" min="0" max="100" value="${db.div[i]}" onchange="db.div[${i}]=Math.max(0,+this.value);render()"></div>`}).join('')+`<small style="color:${tot==100?'var(--m)':'var(--a)'}">Total: ${tot}% ${tot==100?'':'— ajuste para 100%'}</small>`)+
+ card('Contas fixas',db.fixas.map((x,i)=>`<div class="row"><span>${esc(x.nome)} · dia ${x.dia}</span><span>${R(x.valor)} <button class="mini" onclick="apagar('fixas',${i})">apagar</button></span></div>`).join('')+`<input id="cn" placeholder="Nome da conta"><input id="cv" type="number" placeholder="Valor"><input id="cd" type="number" min="1" max="31" placeholder="Dia do vencimento"><button onclick="novaConta()">Adicionar conta</button>`)}
+};
+
+const catalogo={
+'Ações':[['PETR4','Petrobras PN'],['VALE3','Vale ON'],['ITUB4','Itaú Unibanco PN'],['BBDC4','Bradesco PN'],['BBAS3','Banco do Brasil ON']],
+'Fundos imobiliários':[['MXRF11','Maxi Renda'],['HGLG11','Pátria Logística'],['XPML11','XP Malls'],['KNRI11','Kinea Renda Imobiliária'],['VISC11','Vinci Shopping Centers']],
+'CDB':[['CDB-DI','CDB liquidez diária'],['CDB-90','CDB 90 dias'],['CDB-1A','CDB 1 ano'],['CDB-2A','CDB 2 anos'],['CDB-IPCA','CDB híbrido IPCA']],
+'CDI':[['CDI','Taxa DI (CDI)'],['100CDI','CDB 100% CDI'],['110CDI','CDB 110% CDI'],['120CDI','CDB 120% CDI'],['LCI-LCA','LCI/LCA pós-fixada']],
+'Renda fixa':[['SELIC','Tesouro Selic'],['IPCA+','Tesouro IPCA+'],['PREFIXADO','Tesouro Prefixado'],['LCI','Letra de Crédito Imobiliário'],['LCA','Letra de Crédito do Agronegócio']]};
+function investirTela(){const list=catalogo[invCat],selected=list.some(x=>x[0]===invAsset)?invAsset:list[0][0];invAsset=selected;const tabs=Object.keys(catalogo).map(k=>'<button class="'+(k===invCat?'gold':'')+'" onclick="invCat=\''+k+'\';invAsset=catalogo[invCat][0][0];render()">'+k+'</button>').join('');const rows=list.map(x=>'<button class="asset" onclick="selecionarAtivo(\''+x[0]+'\')"><span><strong>'+x[0]+'</strong><small>'+x[1]+'</small></span><span class="price">'+(quotes[x[0]]?R(quotes[x[0]].price):'Cotação indisponível')+'</span></button>').join('');const q=quotes[selected];return card('Mercado e investimentos','<div class="note"><small>Cinco referências por categoria. Cotações reais dependem de provedor conectado; não exibimos números inventados.</small></div><div class="invest-tabs">'+tabs+'</div>'+rows+'<button class="gold" onclick="atualizarCotacoes()">Atualizar cotações</button><small>'+(quoteStamp?'Consulta: '+quoteStamp:quoteError||'Conecte um token Brapi para ações e FIIs.')+'</small>')+card('Detalhes do ativo','<h3>'+selected+' · '+list.find(x=>x[0]===selected)[1]+'</h3>'+(q?'<div class="n big">'+R(q.price)+'</div><small>Variação '+q.change.toFixed(2)+'% · fonte Brapi</small>'+ (q.history?curva(q.history,'Histórico retornado pelo provedor'):''):'<small>Preço e gráfico aparecem após consulta real ao provedor.</small>'))+card('Minha carteira',carteiraTela())+card('Conexão de mercado','<small>Token Brapi (guardado neste dispositivo)</small><input id="brapiKey" type="password" placeholder="Cole seu token Brapi" value="'+esc(localStorage.getItem('elite_brapi_token')||'')+'"><button onclick="salvarTokenBrapi()">Salvar e atualizar</button><small>CDI é uma taxa de referência; CDB e renda fixa variam conforme emissor, prazo e oferta.</small>')+card('Simulador','<div class="portfolio-grid"><div><label class="field-label">Valor inicial (R$)</label><input id="sv" type="number" placeholder="1000"></div><div><label class="field-label">Prazo (meses)</label><input id="sm" type="number" placeholder="12"></div><div><label class="field-label">Taxa anual (%)</label><input id="st" type="number" placeholder="10"></div><div><label class="field-label">Aporte mensal (R$)</label><input id="sa" type="number" placeholder="0"></div></div><button class="gold" onclick="simular()">Calcular cenário</button><div id="sr">'+(sim||'')+'</div><small>Estimativa matemática bruta, sem impostos ou garantia.</small>')}
+function carteiraTela(){const rows=db.investimentos.map((x,i)=>{const q=quotes[x.symbol],invested=x.quantity*x.buyPrice,current=q?q.price*x.quantity:invested,pl=current-invested;return '<div class="row"><span><b>'+x.symbol+'</b><br><small>'+x.quantity+' unidades · compra '+R(x.buyPrice)+'</small><br><small>Investido '+R(invested)+' · atual '+(q?R(current):'sem cotação')+'</small></span><span style="text-align:right">'+(q?R(pl):'—')+'<br><button class="mini" onclick="apagarInvestimento('+i+')">remover</button></span></div>'}).join('');const all=Object.values(catalogo).flat();return (rows||'<small>Cadastre suas posições abaixo.</small>')+'<h3>Adicionar posição</h3><select id="pfSymbol">'+all.map(x=>'<option value="'+x[0]+'">'+x[0]+' — '+x[1]+'</option>').join('')+'</select><div class="portfolio-grid"><div><label class="field-label">Quantidade / cotas</label><input id="pfQty" type="number" step="any" placeholder="10"></div><div><label class="field-label">Preço médio (R$)</label><input id="pfPrice" type="number" step="any" placeholder="28,50"></div></div><button class="gold" onclick="adicionarInvestimento()">Salvar posição</button>'}
+function adicionarInvestimento(){const symbol=$('#pfSymbol').value,quantity=+$('#pfQty').value,buyPrice=+$('#pfPrice').value;if(quantity<=0||buyPrice<=0)return alert('Informe quantidade e preço válidos.');db.investimentos.push({symbol,quantity,buyPrice});render()}
+function apagarInvestimento(i){db.investimentos.splice(i,1);render()}function selecionarAtivo(s){invAsset=s;render()}
+function salvarTokenBrapi(){const v=$('#brapiKey').value.trim();if(v)localStorage.setItem('elite_brapi_token',v);else localStorage.removeItem('elite_brapi_token');atualizarCotacoes()}
+async function atualizarCotacoes(){const token=localStorage.getItem('elite_brapi_token');if(!token){quoteError='Insira um token Brapi para obter cotações reais.';render();return}const syms=[...catalogo['Ações'],...catalogo['Fundos imobiliários']].map(x=>x[0]);try{const r=await fetch('https://brapi.dev/api/quote/'+syms.join(',')+'?range=1y&interval=1d&token='+encodeURIComponent(token));if(!r.ok)throw Error('Resposta '+r.status);const d=await r.json();(d.results||[]).forEach(x=>{const h=(x.historicalDataPrice||[]).map(y=>y.close).filter(Number.isFinite);quotes[x.symbol]={price:x.regularMarketPrice,change:x.regularMarketChangePercent||0,history:h.slice(-40)}});quoteStamp=new Date().toLocaleString('pt-BR');quoteError='';render()}catch(e){quoteError='Falha na consulta: '+e.message;render()}}
+function dicasIA(){const r=resumo(db.itens),ess=soma(db.itens,x=>x.tipo==='saida'&&['Gastos fixos','Cuidados pessoais'].includes(x.cat));return card('Dicas de IA · educação financeira','<p style="line-height:1.7"><b>1. Forme sua reserva financeira.</b><br>Uma referência é juntar de 3 a 6 meses de despesas essenciais, em aplicação de baixo risco e resgate fácil.</p><div class="row"><span>Referência de 6 meses</span><b>'+R(ess*6)+'</b></div><p style="line-height:1.7"><b>2. Divida sua renda como ponto de partida.</b><br>50% necessidades, 30% desejos e 20% objetivos, dívidas e investimentos. Ajuste conforme sua realidade.</p>'+barra('Necessidades','50%',50)+barra('Desejos','30%',30)+barra('Objetivos','20%',20)+'<p style="line-height:1.7"><b>3. Acompanhe seu saldo.</b><br>'+(r.ent?'Seu saldo representa '+(r.saldo/r.ent*100).toFixed(1)+'% das receitas.':'Cadastre receitas e despesas para receber orientações baseadas nos seus dados.')+'</p><small>Orientações automáticas locais; não é uma IA conectada nem aconselhamento financeiro personalizado.</small>')}
+function vozTela(){return '<div class="voice-card"><h2>Assistente por voz</h2><p style="line-height:1.6">Fale suas receitas e despesas. O ELITE organiza para você conferir.</p><button class="voice-btn" onclick="iniciarVoz()">🎙 Registrar movimentações por áudio</button><textarea id="voiceText" rows="3" placeholder="Ou escreva: recebi 2000 de salário e gastei 80 no mercado"></textarea><button onclick="organizarTextoVoz()">Organizar texto</button><div id="voiceResult">'+(voicePreview.length?previewVoz():'')+'</div></div>'}
+function iniciarVoz(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Reconhecimento de voz indisponível neste aparelho. Use o microfone do teclado ou escreva no campo.');$('#voiceText').focus();return}const rec=new SR();rec.lang='pt-BR';rec.onresult=e=>{$('#voiceText').value=e.results[0][0].transcript;organizarTextoVoz()};rec.onerror=()=>alert('Não consegui reconhecer o áudio. Tente novamente.');rec.start()}
+function organizarTextoVoz(){const raw=$('#voiceText').value.trim();if(!raw)return;const parts=raw.split(/[,;]|\be\s+(?=(?:gastei|paguei|comprei|recebi|entrou|ganhei)\b)/i).map(x=>x.trim()).filter(Boolean);voicePreview=[];parts.forEach(c=>{const m=c.match(/(?:r\$\s*)?(\d+(?:[.,]\d{1,2})?)/i);if(!m)return;const v=Number(m[1].replace(',','.')),l=c.toLowerCase(),entrada=/recebi|entrou|ganhei|salário|faturei/.test(l),cat=entrada?(/salário/.test(l)?'Salário':'Outros'):/mercado|supermercado|feira/.test(l)?'Gastos fixos':/reserva/.test(l)?'Reserva de emergência':/invest/.test(l)?'Investimentos':'Outros';voicePreview.push({tipo:entrada?'entrada':'saida',desc:c,valor:v,cat,data:new Date().toISOString().slice(0,10),pag:'Pix'})});$('#voiceResult').innerHTML=previewVoz()}
+function previewVoz(){if(!voicePreview.length)return '<small>Não identifiquei valores. Tente: recebi 2000 de salário e gastei 80 no mercado.</small>';return '<h3>Confira antes de salvar</h3>'+voicePreview.map(x=>'<div class="row"><span>'+(x.tipo==='entrada'?'Entrada':'Saída')+' · '+esc(x.desc)+'<br><small>'+x.cat+'</small></span><b>'+R(x.valor)+'</b></div>').join('')+'<button class="gold" onclick="confirmarVoz()">Confirmar lançamentos</button><button onclick="voicePreview=[];$(\'#voiceResult\').innerHTML=\'\'">Cancelar</button>'}
+function confirmarVoz(){db.itens.push(...voicePreview);voicePreview=[];$('#voiceText').value='';render()}
+
+const tag='<span class="tag">EXEMPLO · dados fictícios</span>';
+const base=()=>db.itens.length?[db.itens,'']:[sample,tag];
+function curva(v,rot){const mx=Math.max(...v),mn=Math.min(...v,0),p=v.map((y,i)=>`${8+i*284/(v.length-1||1)},${92-(y-mn)/(mx-mn||1)*80}`);if(p.length==1)p.push(`292,${p[0].split(',')[1]}`);return`<svg viewBox="0 0 300 100" style="width:100%" role="img" aria-label="${rot}"><path d="M8 92H292" stroke="#ffffff22"/><polyline points="${p.join(' ')}" fill="none" stroke="#ffb540" stroke-width="2.5"/></svg><div class="row"><small>${rot}</small><small>${R(v[0])} → ${R(v[v.length-1])}</small></div>`}
+function saldos(l){let t=0;return[0,...[...l].sort((a,b)=>a.data.localeCompare(b.data)).map(x=>t+=x.tipo=='entrada'?x.valor:-x.valor)]}
+function cats(l){const c={};l.filter(x=>x.tipo=='saida').forEach(x=>c[x.cat]=(c[x.cat]||0)+x.valor);const mx=Math.max(...Object.values(c),1);return Object.entries(c).map(([k,v])=>barra(esc(k),R(v),v/mx*100)).join('')||'<small>Ainda não há saídas.</small>'}
+function grafico(){const[l,t]=base();
+ if(aba=='Início')return card('Evolução do saldo',t+curva(saldos(l),'Saldo a cada lançamento'));
+ if(aba=='Exemplo')return card('Evolução do saldo',tag+curva(saldos(sample),'Saldo a cada lançamento'));
+ if(aba=='Gastos')return card('Saídas por categoria',t+cats(l));
+ if(aba=='Investir')return card('Como funciona o rendimento composto','<span class="tag">EXEMPLO · taxa hipotética</span>'+curva(Array.from({length:13},(_,m)=>1000*1.008**m),'R$ 1.000 a 0,8% ao mês, 12 meses')+'<small>Não é cotação nem promessa de retorno.</small>');
+ if(aba=='Gráficos'){const[g,m]=verEx?[sample,tag]:base();return card('Linha do saldo',m+curva(saldos(g),'Saldo a cada lançamento'))}
+ return card('Divisão planejada',nomes.map((n,i)=>barra(n,db.div[i]+'%',db.div[i])).join(''))}
+function dica(){const r=resumo(db.itens),n=db.itens.length;return{
+'Início':!n?'Comece lançando sua receita do mês no botão +. Depois registre cada despesa. Assim o painel calcula seu saldo, suas despesas e a parte da renda que você está guardando.':r.saldo<0?`Suas saídas passaram das entradas em ${R(-r.saldo)}. Revise primeiro os gastos que podem ser adiados.`:`Seu saldo está em ${R(r.saldo)}. Antes de gastar, separe a parte da reserva de emergência e dos investimentos.`,
+'Exemplo':'Este é um mês fictício. Use para entender o app: a renda entra, as despesas saem e uma parte é guardada. Nada daqui se mistura com os seus dados.',
+'Gastos':!r.sai?'Registre até os gastos pequenos, como lanches e tarifas. Somados no fim do mês, eles mostram para onde o dinheiro vai.':`Você já registrou ${R(r.sai)} em saídas. Confira no gráfico qual categoria pesa mais e se ela é mesmo uma prioridade.`,
+'Investir':'Antes de investir, forme sua reserva de emergência. Depois, estude o risco, o prazo de resgate, os impostos e os custos de cada opção. Queda de preço não é automaticamente oportunidade de compra.',
+'Gráficos':!n?'Os gráficos abaixo usam um exemplo marcado. Assim que você lançar seus dados, eles passam a mostrar a sua realidade.':'Compare a barra de entradas com a de saídas. Se as duas estiverem próximas, sobra pouco para guardar.',
+'Planejar':'Primeiro proteja-se com a reserva. Depois crie suas metas, com valor e prazo definidos.'}[aba]}
+const exemplos={'Início':'Renda de R$ 5.000 e saídas de R$ 3.000: o saldo disponível é R$ 2.000.','Exemplo':'Guardar R$ 1.250 de R$ 5.000 é o mesmo que 25% da renda.','Gastos':'Descrição: Mercado · Valor: R$ 320 · Categoria: Gastos fixos · Pagamento: Pix.','Investir':'R$ 1.000 a uma taxa hipotética de 0,8% ao mês viram cerca de R$ 1.100 em 12 meses, antes de impostos.','Gráficos':'Uma fatia de 46% em gastos fixos significa R$ 46 de cada R$ 100 que saíram.','Planejar':'Meta "Notebook": R$ 3.000 em 10 meses pede R$ 300 por mês.'};
+function reservaCard(){const v=db.reserva;let sug='';
+ if(v>0){const k=v<=1378?['semanas']:v<=3339.75?['dias']:['semanas','dias'],resto=v-4717.75;
+ sug=`<p style="margin:10px 0;line-height:1.7">${v<=1378?'Sugerimos o <b>Desafio das 52 Semanas</b>: você guarda R$ 1,00 na 1ª semana, R$ 2,00 na 2ª e assim por diante, até R$ 52,00. Ao final, são R$ 1.378,00, em média R$ 115,00 por mês.':v<=3339.75?'Sugerimos o <b>Desafio dos Centavos</b>: a cada dia você guarda o número do dia multiplicado por R$ 0,05. No 1º dia são R$ 0,05; no 365º, R$ 18,25. Ao final, são R$ 3.339,75, em média R$ 278,00 por mês.':'Sugerimos fazer <b>os dois desafios juntos</b>, que somam R$ 4.717,75 em um ano.'+(resto>0?` Para completar sua reserva no mesmo ano, acrescente cerca de <b>${R(resto/12)} por mês</b>.`:'')}</p><button class="gold" onclick='aceitar(${JSON.stringify(k)})'>Aceitar sugestão</button>`}
+ return card('Sua reserva de emergência',`<p style="line-height:1.7"><b>Nós da ELITE sugerimos ter sempre uma reserva financeira disponível.</b><br>Ela serve para imprevistos, como um problema de saúde, um conserto urgente ou a perda de renda, sem precisar recorrer a dívidas.</p><details style="margin:8px 0"><summary>Quanto e onde guardar?</summary><small>Uma referência comum é juntar de 3 a 6 meses das suas despesas essenciais. Quem tem renda variável pode preferir mais. Deixe o dinheiro em uma aplicação de baixo risco e com resgate rápido.</small></details><input id="rv" type="number" min="1" inputmode="decimal" placeholder="Quanto você quer ter de reserva? (R$)" value="${v||''}"><button onclick="db.reserva=Math.max(0,+$('#rv').value);render()">Ver sugestão</button>${sug}`)}
+function aceitar(k){db.aceitos=k;render()}
+function desafios(){return(db.aceitos.includes('semanas')?desafio('Desafio 52 semanas','semanas',52,n=>n*(n+1)/2,'semana'):'')+(db.aceitos.includes('dias')?desafio('Desafio dos centavos','dias',365,n=>n*(n+1)*5/200,'dia'):'')}
+function desafio(t,k,max,acum,un){const n=db[k],tot=acum(max),a=acum(n);return card(t,barra(`${n} de ${max}`,`${R(a)} · falta ${R(tot-a)}`,a/tot*100)+`<div class="g"><button onclick="passo('${k}',-1,${max})">desfazer</button><button class="gold" onclick="passo('${k}',1,${max})">marcar ${un}</button></div>`)}
+function passo(k,d,max){db[k]=Math.max(0,Math.min(max,db[k]+d));render()}
+function lista(){const q=busca.toLowerCase();$('#lst').innerHTML=db.itens.filter(x=>(x.desc+x.cat).toLowerCase().includes(q)).reverse().map(x=>linha(x,true)).join('')||vazio}
+function render(){const y=scrollY;$('#v').innerHTML=(aba=='Início'?vozTela():'')+card('✦ Sugestões ELITE',`<p style="line-height:1.7">${dica()}</p><small>Orientações automáticas com base nos dados cadastrados.</small>`)+telas[aba]()+grafico()+card('',`<details><summary>Ver um exemplo rápido</summary><small>${exemplos[aba]}</small></details>`);try{localStorage.setItem('elite',JSON.stringify(db))}catch(e){}if(aba=='Gastos')lista();$('#nav').innerHTML=Object.keys(telas).map(k=>`<button class="${k==aba?'on':''}" onclick="ir('${k}')">${k}</button>`).join('');scrollTo(0,y)}
+function ir(k){aba=k;render();scrollTo(0,0)}
+const f=$('#f'),dlg=$('#dlg');
+function abrir(i){edit=i??null;f.reset();const d=new Date();f.data.value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);if(edit!=null)for(const k in db.itens[i])f[k].value=db.itens[i][k];$('#dt').textContent=edit!=null?'Editar lançamento':'Novo lançamento';dlg.showModal()}
+f.onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));o.valor=+o.valor;if(edit!=null)db.itens[edit]=o;else db.itens.push(o);dlg.close();render()};
+function apagar(k,i){db[k].splice(i,1);render()}
+function novaConta(){const n=$('#cn').value.trim(),v=+$('#cv').value,d=+$('#cd').value;if(n&&v>0&&d>=1&&d<=31){db.fixas.push({nome:n,valor:v,dia:d});render()}}
+function novaMeta(){const n=$('#mn').value.trim(),v=+$('#mv').value,p=$('#mp').value;if(n&&v>0&&p){db.metas.push({nome:n,alvo:v,prazo:p,tem:0});render()}}
+function aportar(i){const v=+$('#ma').value;if(v>0){db.metas[i].tem+=v;render()}else $('#ma').focus()}
+function editarMeta(i){const m=db.metas[i];$('#mn').value=m.nome;$('#mv').value=m.alvo;$('#mp').value=m.prazo;$('#mn').focus();const bt=$('#mn').closest('.c').querySelector(':scope>button');bt.textContent='Salvar meta';bt.onclick=()=>{const n=$('#mn').value.trim(),v=+$('#mv').value,p=$('#mp').value;if(n&&v>0&&p){Object.assign(m,{nome:n,alvo:v,prazo:p});render()}}}
+function simular(){const v=+$('#sv').value,m=+$('#sm').value,t=+$('#st').value/100/12,a=+($('#sa')?.value||0);if(v>0&&m>0&&t>=0){let total=v*Math.pow(1+t,m);for(let i=0;i<m;i++)total+=a*Math.pow(1+t,m-i-1);sim='<div class="n big">'+R(total)+'</div><div class="row"><span>Total aportado</span><b>'+R(v+a*m)+'</b></div><div class="row"><span>Rendimento estimado</span><b>'+R(total-v-a*m)+'</b></div><small>Cenário constante, sem impostos e taxas.</small>'}else sim='<small>Preencha os campos corretamente.</small>';$('#sr').innerHTML=sim}
+render();if(localStorage.getItem('elite_brapi_token')){atualizarCotacoes();setInterval(atualizarCotacoes,60000)}
+</script>
+</body>
+</html>
