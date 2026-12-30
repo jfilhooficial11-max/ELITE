@@ -31,10 +31,13 @@ jobs:
       - name: Install Capacitor
         run: npm install
 
-      - name: Restore the original HTML file
+      - name: Restore and verify the original HTML file
         run: |
+          set -euxo pipefail
           mkdir -p www
-          base64 -d source/elite.html.gz.b64 | gzip -d > www/index.html
+          cat source/elite.part00 source/elite.part01 source/elite.part02 source/elite.part03 | base64 -d > /tmp/elite.html.gz
+          gzip -t /tmp/elite.html.gz
+          gzip -dc /tmp/elite.html.gz > www/index.html
           test -s www/index.html
           grep -q '<title>ELITE</title>' www/index.html
 
