@@ -190,7 +190,7 @@ function novaMeta(){const n=$('#mn').value.trim(),v=+$('#mv').value,p=$('#mp').v
 function aportar(i){const v=+$('#ma').value;if(v>0){db.metas[i].tem+=v;render()}else $('#ma').focus()}
 function editarMeta(i){const m=db.metas[i];$('#mn').value=m.nome;$('#mv').value=m.alvo;$('#mp').value=m.prazo;$('#mn').focus();const bt=$('#mn').closest('.c').querySelector(':scope>button');bt.textContent='Salvar meta';bt.onclick=()=>{const n=$('#mn').value.trim(),v=+$('#mv').value,p=$('#mp').value;if(n&&v>0&&p){Object.assign(m,{nome:n,alvo:v,prazo:p});render()}}}
 function simular(){const v=+$('#sv').value,m=+$('#sm').value,t=+$('#st').value/100/12,a=+($('#sa')?.value||0);if(v>0&&m>0&&t>=0){let total=v*Math.pow(1+t,m);for(let i=0;i<m;i++)total+=a*Math.pow(1+t,m-i-1);sim='<div class="n big">'+R(total)+'</div><div class="row"><span>Total aportado</span><b>'+R(v+a*m)+'</b></div><div class="row"><span>Rendimento estimado</span><b>'+R(total-v-a*m)+'</b></div><small>Cenário constante, sem impostos e taxas.</small>'}else sim='<small>Preencha os campos corretamente.</small>';$('#sr').innerHTML=sim}
-render();if(localStorage.getItem('elite_brapi_token')){atualizarCotacoes();setInterval(atualizarCotacoes,1800000)}
+render();atualizarCotacoes();setInterval(atualizarCotacoes,1800000)
 </script>
 </body>
 </html>
