@@ -6,7 +6,7 @@ on:
     branches: [main, desenvolvimento]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -42,7 +42,7 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
-      - name: Generate ELITE triangle app icon
+      - name: Generate ELITE app icon
         run: |
           python -m pip install --quiet pillow
           python scripts/make_icon.py
@@ -63,3 +63,15 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish direct download
+        if: github.ref == 'refs/heads/desenvolvimento'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk ELITE-V1.0.apk
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 ELITE-V1.0.apk --clobber
+          else
+            gh release create v1.0 ELITE-V1.0.apk --target "$GITHUB_SHA" --title "ELITE V 1.0" --notes "APK de teste do ELITE V 1.0."
+          fi

@@ -2,36 +2,25 @@ from PIL import Image, ImageDraw
 from pathlib import Path
 
 root = Path("android/app/src/main/res")
-sizes = {
-    "mipmap-mdpi": 48,
-    "mipmap-hdpi": 72,
-    "mipmap-xhdpi": 96,
-    "mipmap-xxhdpi": 144,
-    "mipmap-xxxhdpi": 192,
-}
+src = Image.open("assets/icon.png").convert("RGBA")
+sizes = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
 
-for folder_name, size in sizes.items():
-    folder = root / folder_name
+for density, size in sizes.items():
+    folder = root / f"mipmap-{density}"
     folder.mkdir(parents=True, exist_ok=True)
+    src.resize((size, size), Image.LANCZOS).save(folder / "ic_launcher.png")
 
-    img = Image.new("RGBA", (size, size), "#08080a")
-    draw = ImageDraw.Draw(img)
-    pad = int(size * 0.13)
-    outer = [(size // 2, pad), (size - pad, size - pad), (pad, size - pad)]
-    draw.polygon(outer, fill="#e8bd3b")
+    mask = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+    round_icon = src.resize((size, size), Image.LANCZOS)
+    round_icon.putalpha(mask.resize((size, size), Image.LANCZOS))
+    round_icon.save(folder / "ic_launcher_round.png")
 
-    inner_pad = int(size * 0.34)
-    inner = [
-        (size // 2, inner_pad),
-        (size - inner_pad, size - inner_pad),
-        (inner_pad, size - inner_pad),
-    ]
-    draw.polygon(inner, fill="#08080a")
+    # Adaptive icon: 108dp canvas, Android shows only the central 72dp.
+    canvas = round(size * 108 / 48)
+    art = round(canvas * 0.70)
+    fg = Image.new("RGBA", (canvas, canvas), "#000000")
+    fg.paste(src.resize((art, art), Image.LANCZOS), ((canvas - art) // 2,) * 2)
+    fg.save(folder / "ic_launcher_foreground.png")
 
-    img.save(folder / "ic_launcher.png")
-    img.save(folder / "ic_launcher_round.png")
-    img.save(folder / "ic_launcher_foreground.png")
-
-# Keep mipmap-anydpi-v26 XML adaptive-icon definitions intact.
-# PNGs must not be placed in this folder because they collide with the XML resources.
-print("ELITE triangle launcher icons generated without duplicate resources")
+print("ELITE launcher icons generated from assets/icon.png")
