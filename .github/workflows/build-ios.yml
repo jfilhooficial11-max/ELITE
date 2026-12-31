@@ -1,0 +1,53 @@
+name: Build ELITE iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [desenvolvimento]
+    paths: ['.github/workflows/build-ios.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Capacitor
+        run: |
+          npm install
+          npm install --no-save @capacitor/ios@7.4.3 @capacitor/core@7.4.3 @capacitor/cli@7.4.3 @capacitor/android@7.4.3
+      - name: Keep content below the iPhone notch
+        run: |
+          perl -0pi -e 's#</head>#<style>main{padding-top:calc(14px + env(safe-area-inset-top))}\#capa{padding-top:calc(24px + env(safe-area-inset-top))}</style></head>#' www/index.html
+      - name: Create iOS project
+        run: |
+          npx cap add ios
+          sips -z 1024 1024 assets/icon.png --out "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Usado para fotografar o cupom fiscal.'" $P
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Usado para escolher a foto do cupom fiscal.'" $P
+          npx cap sync ios
+      - name: Build unsigned app
+        run: |
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry ELITE-V1.0.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ELITE-IPA-V1.0
+          path: ELITE-V1.0.ipa
+          if-no-files-found: error
+      - name: Publish direct download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v1.0 ELITE-V1.0.ipa --clobber
