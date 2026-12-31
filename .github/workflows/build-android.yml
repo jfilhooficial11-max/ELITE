@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, desenvolvimento]
+    paths-ignore: ['.github/workflows/build-ios.yml']
 
 permissions:
   contents: write
