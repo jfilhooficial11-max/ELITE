@@ -3,7 +3,7 @@ name: Build ELITE Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, desenvolvimento]
 
 permissions:
   contents: read
@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euxo pipefail
           test -s www/index.html
-          grep -q 'Assistente por voz' www/index.html
+          grep -q 'V 1.0' www/index.html
           grep -q 'Minha carteira' www/index.html
           grep -q 'Dicas de IA' www/index.html
 
@@ -59,7 +59,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: ELITE-APK-v2
+          name: ELITE-APK-V1.0
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
